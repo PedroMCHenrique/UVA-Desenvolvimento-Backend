@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express'
 import jwt from 'jsonwebtoken'
+import { IJwtUserPayload } from '../interfaces/IJwtUserPayload'
 
 export const validateToken = (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -9,8 +10,8 @@ export const validateToken = (req: Request, res: Response, next: NextFunction) =
       return res.status(400).json({ message: 'token must be a valid token' })
     }
 
-    const decoded = jwt.verify(authorization, 'mysecret')
-    req.body.user = decoded
+    const decoded = jwt.verify(authorization, 'mysecret') as IJwtUserPayload
+    req.user = decoded
     
     next()
   } catch (err) {

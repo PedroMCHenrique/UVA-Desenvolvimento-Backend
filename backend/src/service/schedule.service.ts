@@ -35,7 +35,12 @@ const getSchedulesByPacientEmail = async (email: string) => {
   return ScheduleModel.find({ email })
 }
 
+const getAllSchedules = async () => {
+  return ScheduleModel.find()
+}
+
 export default {
   createScheduleByPacient,
-  getSchedulesByPacientEmail
+  getSchedulesByPacientEmail,
+  getAllSchedules
 }

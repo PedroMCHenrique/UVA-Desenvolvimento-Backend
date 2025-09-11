@@ -8,4 +8,6 @@ scheduleRouter.get('/pacient', validateToken, scheduleController.getSchedulesByP
 
 scheduleRouter.post('/pacient', validateToken, scheduleController.createScheduleByPacient)
 
+scheduleRouter.get('/', validateToken, scheduleController.getAllSchedules)
+
 export default scheduleRouter
